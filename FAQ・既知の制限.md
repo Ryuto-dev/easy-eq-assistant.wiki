@@ -83,6 +83,14 @@
 - 多チャンネル SPL の WebViewer もローカル向けの HTTP サーバーです。
 - AoIP（Dante / AES67）を使う場合は、そのネットワーク接続が必要です。
 
+### Dante Virtual Soundcard (DVS) なしで Yamaha DM3 などの Dante 卓と接続できますか？
+
+はい。Easy EQ Assistant は `teodly/inferno` 互換のネイティブ Dante デバイス（および AES67 互換デバイス）として直接動作します。**AoIP 独立クロック駆動**を有効にすれば、ローカルの USB オーディオインターフェースも不要で、LAN 接続だけで IN / OUT を完結できます。設定手順は [AoIP（Dante / AES67）](AoIP) を参照してください。
+
+### Dante 接続で 96 kHz は使えますか？
+
+**ネイティブ Dante (推奨)** モードでは `48000 Hz` / `96000 Hz` の両方に対応しています。一方、**ネイティブ Dante + AES67 互換** および **AES67 のみ** モードでは、AES67 仕様により `48000 Hz` 固定になります。
+
 ### 日本語以外の言語に切り替えられますか？
 
 現在は日本語のみです。UI 文言は `src/UI/Strings.h` に集約されており、将来の英語対応に備えた構成になっています。
@@ -186,7 +194,7 @@ PDF / PNG / HTML で、会場情報・系統設定・伝達関数カーブ・遅
 | [#185](https://github.com/Ryuto-dev/easy-eq-assistant/issues/185) | 位相平滑化の局所アンラップ破綻・コヒーレンス単純平均による過小評価・完全生位相の refDelay 未復元 |
 | [#186](https://github.com/Ryuto-dev/easy-eq-assistant/issues/186) | スイープ測定の古い refDelay 流用による FDW 窓ズレ・STI 外挿テール過大評価・IR 表示への FDW 混入 |
 | [#187](https://github.com/Ryuto-dev/easy-eq-assistant/issues/187) | DelayIrTab の IR 保持が毎フレーム上書きされる・上限テスト実行で通常測定結果が上書き破棄される |
-| [#188](https://github.com/Ryuto-dev/easy-eq-assistant/issues/188) | 音声のネットワーク受け（AES67 / Dante）への対応（機能要望） |
+| [#188](https://github.com/Ryuto-dev/easy-eq-assistant/issues/188) | 音声のネットワーク受け（AES67 / Dante）への対応（機能要望） — ネイティブ Dante（48 / 96 kHz）＋ AES67 互換（48 kHz）を実装済み（[AoIP](AoIP) 参照） |
 
 > 特に EQ 提案（#191, #192）やスイープ・位相・ループバック検証（#184〜#187）の計算結果を使う場合は、値を鵜呑みにせず、別の方法や耳・メーターで確認してください。
 

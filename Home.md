@@ -6,6 +6,8 @@ Easy EQ Assistant は、PA・音響調整のためのデュアルチャンネル
 > リポジトリ: https://github.com/Ryuto-dev/easy-eq-assistant
 > ビルド方法や開発者向け情報は [README](https://github.com/Ryuto-dev/easy-eq-assistant#readme) を参照してください。
 
+![Easy EQ Assistant 測定画面](images/page-measure.png)
+
 ## はじめて使う方へ
 
 1. [はじめに](はじめに) — アプリの概要と画面構成
@@ -33,7 +35,7 @@ Easy EQ Assistant は、PA・音響調整のためのデュアルチャンネル
 ### 便利な機能・応用
 - [計算ツール](計算ツール)
 - [マルチチャンネル SPL・マルチ測定マクロ・出力ルーティング](マルチチャンネル・マクロ・出力ルーティング)
-- [AoIP（AES67 / Inferno）](AoIP)
+- [AoIP（Dante / AES67）](AoIP)
 - [自動操作サーバ・CLI](自動操作・CLI)
 - [キーボードショートカット](キーボードショートカット)
 
